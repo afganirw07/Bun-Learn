@@ -18,6 +18,10 @@ const server = Bun.serve({
             return new Response("This is the contact page!");
         }
 
+        if (url.pathname == '/greet') {
+            return new Response(Bun.file('./greet.txt'))
+        }
+
         // handle error
         if (url.pathname == '/afgan') {
             throw new Error("Path not Found");
