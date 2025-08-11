@@ -1,8 +1,8 @@
-const a = 5;
+const serve = Bun.serve({
+    port: 3000,
+    fetch(req) {
+        return new Response("Hello from Bun!");
+    },
+})
 
-const read = (text: string) => {
-    return text;
-};
-
-const msg = read("Hello via Bun!@@");
-console.log(msg);
+console.log(`Server running on http://localhost:${serve.port}`);
